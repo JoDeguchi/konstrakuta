@@ -3,6 +3,21 @@
 
 #include <iostream>
 
+struct PlayerSetting
+{
+	int HP;
+	int MP;
+	int ATK;
+	int DEF;
+	int SPD;
+};
+
+PlayerSetting hero = {
+	100,0,10,5,1
+};
+
+
+
 class Player
 {
 public:
@@ -13,6 +28,8 @@ public:
 	int ATK;
 	int DEF;
 	int SPD;
+
+	
 
 	Player():Player("Default")
 	{
@@ -31,7 +48,10 @@ public:
 
 	}
 
-	
+	Player(std::string name, const PlayerSetting& setting) :Player(name, setting.HP, setting.MP, setting.ATK, setting.DEF, setting.SPD)
+	{
+
+	}
 };
 
 void Show(const Player& player)
@@ -47,11 +67,18 @@ void Show(const Player& player)
 
 int main()
 {
+	//	しゃえあーどぽいんたー
+	std::shared_ptr<Player>p(std::make_shared<Player>());
+	std::shared_ptr<Player>p2 = p;
+
+
 	Player player;
 	Player player2("勇者", 200,0,10,5,1);
+	Player player3("勇者,hero");
 
 	Show(player);
 	Show(player2);
+	Show(player3);
 
 
 }
