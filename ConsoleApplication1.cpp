@@ -7,9 +7,15 @@ class Player
 {
 public:
 
+	std::string Name;
 	int HP;
-	//	コンストラクタ
-	Player(int hp) :HP(hp)
+
+	Player():Player("Default",100)
+	{
+
+	}
+
+	Player(std::string name, int hp) :Name(name), HP(hp)
 	{
 
 	}
@@ -17,6 +23,10 @@ public:
 
 int main()
 {
-	Player player(100);
-	std::cout << "HP:" << player.HP;
+	Player player;
+	Player player2("勇者", 200);
+
+	std::cout << "Name:" << player.Name << ",HP: " << player.HP << std::endl;
+	std::cout << "Name:" << player2.Name << ",HP: " << player2.HP << std::endl;
+
 }
