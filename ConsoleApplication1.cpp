@@ -25,12 +25,18 @@ public:
 
 	}
 
+	Player(const Player& other) 
+		:Name(other.Name), HP(other.HP), MP(other.MP), ATK(other.ATK), DEF(other.DEF), SPD(other.SPD)
+	{
+
+	}
+
 	
 };
 
 void Show(const Player& player)
 {
-	std::cout << "Name: <<player.Name"
+	std::cout << "Name: "<<player.Name
 		<< ",HP:" << player.HP
 		<< ",MP:" << player.MP
 		<< ",ATK:" << player.ATK
